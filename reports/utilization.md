@@ -1,5 +1,7 @@
 # Ethernet MAC utilization
 
+> **Historical build.** This is the original engineering record. See the [FIFO correction and retest](fifo_fix.md) for the current bitstream, measurements and regression results.
+
 The two builds answer different sizing questions. The separately synthesized wrapper retains programmable controls. The routed board design uses a fixed station address and includes debug logic. Use the row that matches the integration.
 
 ## AXI4-Lite synthesis

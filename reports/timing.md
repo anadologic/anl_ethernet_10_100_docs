@@ -1,5 +1,7 @@
 # Nexys A7-100T timing
 
+> **Historical build.** This is the original engineering record. See the [FIFO correction and retest](fifo_fix.md) for the current bitstream, measurements and regression results.
+
 **All specified timing constraints passed** for the native validation design routed on 28 December 2026. Vivado 2023.2 build 4029153 targeted `xc7a100tcsg324-1`. The design includes the MAC, LAN8720A manager, board I/O, test responder, VIO and JTAG debug hub. The [image identifiers](reproduction.md#image-identification) link the measurements to the [physical board run](validation.md).
 
 ## Worst post-route slack

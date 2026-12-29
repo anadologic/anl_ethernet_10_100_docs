@@ -1,5 +1,7 @@
 # Ethernet MAC verification
 
+> **Historical build.** This is the original engineering record. See the [FIFO correction and retest](fifo_fix.md) for the current bitstream, measurements and regression results.
+
 **Nine of nine cases passed** in the full QuestaSim-64 10.7c regression. The initial run on 28 December 2026 and a clean rerun on 29 December used eight VHDL-93 RTL files, VHDL-2008 benches, 1 ps simulation resolution and a 20 ns clock period. The [reproduction record](reproduction.md) identifies the input set and commands.
 
 ## Regression matrix

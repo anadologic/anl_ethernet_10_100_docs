@@ -1,5 +1,7 @@
 # Reproducing the Ethernet results
 
+> **Historical build.** This is the original engineering record. See the [FIFO correction and retest](fifo_fix.md) for the current bitstream, measurements and regression results.
+
 On 29 December 2026 a second build used an independent extraction of the implementation inputs on the same Windows workstation. No generated projects, bitstreams, compiled libraries or cached reports were copied into the extraction. The physical measurements use the original image. The new build was checked offline.
 
 These instructions apply to the implementation project. This public repository contains documentation and measurement records only.

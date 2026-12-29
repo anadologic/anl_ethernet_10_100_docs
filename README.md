@@ -6,6 +6,8 @@
 
 [**Open the datasheet (PDF)**](docs/anl_ethernet_10_100_datasheet.pdf) · [Native interface](docs/native.md) · [AXI registers and interrupts](docs/axil.md) · [Board results](reports/validation.md) · [Release notes](CHANGELOG.md)
 
+**[Receive FIFO correction and retest](reports/fifo_fix.md)** · Rebuild earlier integrations. The PDF covers the original preview. Use the retest report for current hardware and resource figures.
+
 Connect FPGA logic directly to a 10 or 100 Mb/s Ethernet PHY. Supply a destination address, source address, length or EtherType and payload. The VHDL-93 MAC adds the preamble, minimum-frame padding, frame check sequence (FCS) and interframe gap. On receive, it verifies each complete frame before presenting it to your logic.
 
 ![Separate transmit and receive packet buffers connect AXI4-Stream logic to RMII. An optional PHY manager negotiates link speed over MDIO.](docs/images/architecture.svg)
@@ -38,7 +40,7 @@ This core handles raw Layer 2 frames. It does not implement Gigabit Ethernet, ha
 | Passes per length | 20 | 20 |
 | PHY, length, FCS, overflow and TX rejection counts | All zero | All zero |
 
-The native design also recovered after a physical cable disconnect and passed 11 more transfers. The [board report](reports/validation.md) includes an earlier PC capture timeout and the successful replay. AXI4-Lite was simulated and synthesized. Hardware measurements cover the native design with one link partner. No sustained throughput figure is claimed.
+The corrected design filtered 14,560 interleaved foreign frames per speed plus a final negative test and passed 11 more transfers after reset and renegotiation. The [earlier board report](reports/validation.md) records a separate physical cable disconnect on the original image. AXI4-Lite was simulated and synthesized. Hardware measurements cover the native design with one link partner. No sustained throughput figure is claimed.
 
 <p align="center">
   <a href="docs/images/nexys-a7.png"><img src="docs/images/nexys-a7.png" width="330" alt="Nexys A7-100T with USB-JTAG and Ethernet connected and the link indicators illuminated."></a><br>
@@ -49,11 +51,10 @@ The native design also recovered after a physical cable disconnect and passed 11
 
 | Report | What to look for |
 | --- | --- |
-| [Utilization](reports/utilization.md) | The separately synthesized AXI4-Lite design used 1,230 LUTs, 1,151 registers and two RAMB36 blocks. See the routed native and debug counts separately. |
-| [Post-route timing](reports/timing.md) | Setup and hold slack on all seven RMII data and control pins, clock phase and board assumptions. |
-| [Verification](reports/verification.md) | QuestaSim test matrix, independent frame checks, negative controls and 92.49% total RTL code coverage by file. |
-| [Hardware validation](reports/validation.md) | Board photograph, counter reconciliation, recovery and [measured results in CSV](reports/nexys_a7_20261229.csv). |
-| [Reproduction](reports/reproduction.md) | Input fingerprints, fresh builds and steps for repeating the measurements with the implementation. |
+| [FIFO correction and retest](reports/fifo_fix.md) | Fault reproduction, synthesis regression, implementation and hardware scope. |
+| [Nexys A7 results](reports/fifo_nexys_a7.csv) | Corrected native MAC at both speeds, destination filtering, reset and recovery. |
+| [Earlier implementation](reports/timing.md) | Clock phases, pin model and original board assumptions. |
+| [Earlier board tests](reports/validation.md) | Setup photograph, original cable pull and earlier test history. |
 
 ## Commercial IP
 

@@ -1,5 +1,7 @@
 # Nexys A7-100T Ethernet validation
 
+> **Historical build.** This is the original engineering record. See the [FIFO correction and retest](fifo_fix.md) for the current bitstream, measurements and regression results.
+
 **Final two-speed test passed on 29 December 2026.** The PC verified 58,200 replies byte for byte. Both the PC and FPGA reported the negotiated speed. All measured MAC error counters, NIC error and discard deltas, and capture-driver drops were zero during the final traffic windows.
 
 [Download the 13 test records (CSV)](nexys_a7_20261229.csv) · [Build and repeat the tests](reproduction.md) · [Review the earlier timeout](#earlier-timeout-and-replay)

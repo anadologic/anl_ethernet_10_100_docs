@@ -1,5 +1,9 @@
 # AnadoLogic 10/100 Ethernet MAC release notes
 
+## Receive FIFO correction · 29 December 2026
+
+Rebuild earlier integrations to correct read accounting when a frame is discarded during an active read. No port or register changes. The corrected MAC passed the new post-synthesis regression and Nexys A7 mixed-traffic tests at 10 and 100 Mb/s. See [results and limits](reports/fifo_fix.md).
+
 ## Engineering preview · 29 December 2026
 
 The first public documentation set describes the full-duplex 10/100 RMII MAC, its optional LAN8720A manager, the AXI4-Lite control wrapper and the Nexys A7-100T example. The [datasheet](docs/anl_ethernet_10_100_datasheet.pdf) summarizes the stream contract, management interface and test evidence.

@@ -1,0 +1,4 @@
+test,link_mbps,expected_replies,verified_replies,mac_tx_frames,mac_rx_accepted,mac_tx_bytes,mac_rx_bytes,queued_replies,ignored,filtered_delta,filtered_min,tx_reject,rx_phy_errors,rx_length_errors,rx_fcs_errors,rx_overflows,nic_rx_unicast,nic_tx_unicast,nic_rx_errors,nic_tx_errors,nic_rx_discards,nic_tx_discards,capture_drops,vio_status,result
+mixed,10,29100,29100,29100,29102,22901700,22901820,29100,2,14688,14561,0,0,0,0,0,29100,43663,0,0,0,0,0,0xE1014186,PASS
+mixed,100,29100,29100,29100,29102,22901700,22901820,29100,2,14615,14561,0,0,0,0,0,29100,43663,0,0,0,0,0,0xE101818E,PASS
+recovery,100,11,11,11,11,5024,5024,11,0,7,0,0,0,0,0,0,11,11,0,0,0,0,0,0xE101C18F,PASS
