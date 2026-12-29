@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="402" viewBox="0 0 515 201" role="img"><title>End of a 61-byte packet. TREADY is low at the third edge. Hold word 15 with TKEEP 0001 and TLAST high until the fourth edge.</title>
+<rect x="0" y="0" width="515" height="201" rx="0" fill="#F1F6F7" stroke="none" stroke-width=".65"/>
+<rect x="254" y="8" width="82" height="184" rx="0" fill="#FFF0D9" stroke="none" stroke-width=".65"/>
+<text x="13" y="25" font-size="9.7" fill="#123641" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="700">CLK</text>
+<text x="13" y="51" font-size="9.7" fill="#123641" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="700">TVALID</text>
+<text x="13" y="77" font-size="9.7" fill="#123641" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="700">TREADY</text>
+<text x="13" y="103" font-size="9.7" fill="#123641" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="700">TDATA</text>
+<text x="13" y="129" font-size="9.7" fill="#123641" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="700">TKEEP</text>
+<text x="13" y="155" font-size="9.7" fill="#123641" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="700">TLAST</text>
+<path d="M131.0,29 L131.0,159" stroke="#CDDDE0" stroke-width="0.65"/>
+<path d="M90,28 L131.0,28" stroke="#076E73" stroke-width="1.35"/>
+<path d="M131.0,28 L131.0,16" stroke="#076E73" stroke-width="1.35"/>
+<path d="M131.0,16 L172,16" stroke="#076E73" stroke-width="1.35"/>
+<path d="M172,16 L172,28" stroke="#076E73" stroke-width="1.35"/>
+<path d="M213.0,29 L213.0,159" stroke="#CDDDE0" stroke-width="0.65"/>
+<path d="M172,28 L213.0,28" stroke="#076E73" stroke-width="1.35"/>
+<path d="M213.0,28 L213.0,16" stroke="#076E73" stroke-width="1.35"/>
+<path d="M213.0,16 L254,16" stroke="#076E73" stroke-width="1.35"/>
+<path d="M254,16 L254,28" stroke="#076E73" stroke-width="1.35"/>
+<path d="M295.0,29 L295.0,159" stroke="#CDDDE0" stroke-width="0.65"/>
+<path d="M254,28 L295.0,28" stroke="#076E73" stroke-width="1.35"/>
+<path d="M295.0,28 L295.0,16" stroke="#076E73" stroke-width="1.35"/>
+<path d="M295.0,16 L336,16" stroke="#076E73" stroke-width="1.35"/>
+<path d="M336,16 L336,28" stroke="#076E73" stroke-width="1.35"/>
+<path d="M377.0,29 L377.0,159" stroke="#CDDDE0" stroke-width="0.65"/>
+<path d="M336,28 L377.0,28" stroke="#076E73" stroke-width="1.35"/>
+<path d="M377.0,28 L377.0,16" stroke="#076E73" stroke-width="1.35"/>
+<path d="M377.0,16 L418,16" stroke="#076E73" stroke-width="1.35"/>
+<path d="M418,16 L418,28" stroke="#076E73" stroke-width="1.35"/>
+<path d="M459.0,29 L459.0,159" stroke="#CDDDE0" stroke-width="0.65"/>
+<path d="M418,28 L459.0,28" stroke="#076E73" stroke-width="1.35"/>
+<path d="M459.0,28 L459.0,16" stroke="#076E73" stroke-width="1.35"/>
+<path d="M459.0,16 L500,16" stroke="#076E73" stroke-width="1.35"/>
+<path d="M90,42 L172,42" stroke="#076E73" stroke-width="1.35"/>
+<path d="M172,42 L254,42" stroke="#076E73" stroke-width="1.35"/>
+<path d="M254,42 L336,42" stroke="#076E73" stroke-width="1.35"/>
+<path d="M336,42 L418,42" stroke="#076E73" stroke-width="1.35"/>
+<path d="M418,42 L418,54" stroke="#076E73" stroke-width="1.35"/>
+<path d="M418,54 L500,54" stroke="#076E73" stroke-width="1.35"/>
+<path d="M90,68 L172,68" stroke="#076E73" stroke-width="1.35"/>
+<path d="M172,68 L254,68" stroke="#076E73" stroke-width="1.35"/>
+<path d="M254,68 L254,80" stroke="#076E73" stroke-width="1.35"/>
+<path d="M254,80 L336,80" stroke="#076E73" stroke-width="1.35"/>
+<path d="M336,68 L336,80" stroke="#076E73" stroke-width="1.35"/>
+<path d="M336,68 L418,68" stroke="#076E73" stroke-width="1.35"/>
+<path d="M418,68 L500,68" stroke="#076E73" stroke-width="1.35"/>
+<path d="M90,100 L95,92" stroke="#123641" stroke-width="1"/>
+<path d="M95,92 L167,92" stroke="#123641" stroke-width="1"/>
+<path d="M167,92 L172,100" stroke="#123641" stroke-width="1"/>
+<path d="M90,100 L95,108" stroke="#123641" stroke-width="1"/>
+<path d="M95,108 L167,108" stroke="#123641" stroke-width="1"/>
+<path d="M167,108 L172,100" stroke="#123641" stroke-width="1"/>
+<text x="131.0" y="103" font-size="9.1" fill="#123641" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700">Word 13</text>
+<path d="M172,100 L177,92" stroke="#123641" stroke-width="1"/>
+<path d="M177,92 L249,92" stroke="#123641" stroke-width="1"/>
+<path d="M249,92 L254,100" stroke="#123641" stroke-width="1"/>
+<path d="M172,100 L177,108" stroke="#123641" stroke-width="1"/>
+<path d="M177,108 L249,108" stroke="#123641" stroke-width="1"/>
+<path d="M249,108 L254,100" stroke="#123641" stroke-width="1"/>
+<text x="213.0" y="103" font-size="9.1" fill="#123641" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700">Word 14</text>
+<path d="M254,100 L259,92" stroke="#123641" stroke-width="1"/>
+<path d="M259,92 L413,92" stroke="#123641" stroke-width="1"/>
+<path d="M413,92 L418,100" stroke="#123641" stroke-width="1"/>
+<path d="M254,100 L259,108" stroke="#123641" stroke-width="1"/>
+<path d="M259,108 L413,108" stroke="#123641" stroke-width="1"/>
+<path d="M413,108 L418,100" stroke="#123641" stroke-width="1"/>
+<text x="336.0" y="103" font-size="9.1" fill="#123641" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700">Word 15</text>
+<path d="M418,100 L423,92" stroke="#123641" stroke-width="1"/>
+<path d="M423,92 L495,92" stroke="#123641" stroke-width="1"/>
+<path d="M495,92 L500,100" stroke="#123641" stroke-width="1"/>
+<path d="M418,100 L423,108" stroke="#123641" stroke-width="1"/>
+<path d="M423,108 L495,108" stroke="#123641" stroke-width="1"/>
+<path d="M495,108 L500,100" stroke="#123641" stroke-width="1"/>
+<text x="459.0" y="103" font-size="9.1" fill="#123641" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700">Idle</text>
+<path d="M90,126 L95,118" stroke="#123641" stroke-width="1"/>
+<path d="M95,118 L249,118" stroke="#123641" stroke-width="1"/>
+<path d="M249,118 L254,126" stroke="#123641" stroke-width="1"/>
+<path d="M90,126 L95,134" stroke="#123641" stroke-width="1"/>
+<path d="M95,134 L249,134" stroke="#123641" stroke-width="1"/>
+<path d="M249,134 L254,126" stroke="#123641" stroke-width="1"/>
+<text x="172.0" y="129" font-size="9.1" fill="#123641" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700">1111</text>
+<path d="M254,126 L259,118" stroke="#123641" stroke-width="1"/>
+<path d="M259,118 L413,118" stroke="#123641" stroke-width="1"/>
+<path d="M413,118 L418,126" stroke="#123641" stroke-width="1"/>
+<path d="M254,126 L259,134" stroke="#123641" stroke-width="1"/>
+<path d="M259,134 L413,134" stroke="#123641" stroke-width="1"/>
+<path d="M413,134 L418,126" stroke="#123641" stroke-width="1"/>
+<text x="336.0" y="129" font-size="9.1" fill="#123641" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700">0001</text>
+<path d="M418,126 L423,118" stroke="#123641" stroke-width="1"/>
+<path d="M423,118 L495,118" stroke="#123641" stroke-width="1"/>
+<path d="M495,118 L500,126" stroke="#123641" stroke-width="1"/>
+<path d="M418,126 L423,134" stroke="#123641" stroke-width="1"/>
+<path d="M423,134 L495,134" stroke="#123641" stroke-width="1"/>
+<path d="M495,134 L500,126" stroke="#123641" stroke-width="1"/>
+<text x="459.0" y="129" font-size="9.1" fill="#123641" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700">-</text>
+<path d="M90,158 L172,158" stroke="#076E73" stroke-width="1.35"/>
+<path d="M172,158 L254,158" stroke="#076E73" stroke-width="1.35"/>
+<path d="M254,146 L254,158" stroke="#076E73" stroke-width="1.35"/>
+<path d="M254,146 L336,146" stroke="#076E73" stroke-width="1.35"/>
+<path d="M336,146 L418,146" stroke="#076E73" stroke-width="1.35"/>
+<path d="M418,146 L418,158" stroke="#076E73" stroke-width="1.35"/>
+<path d="M418,158 L500,158" stroke="#076E73" stroke-width="1.35"/>
+<text x="13" y="182" font-size="8.8" fill="#455C69" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="700">ACTION</text>
+<text x="131.0" y="182" font-size="9.6" fill="#076E73" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700">Accept 4</text>
+<text x="213.0" y="182" font-size="9.6" fill="#076E73" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700">Accept 4</text>
+<text x="295.0" y="182" font-size="9.6" fill="#955919" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700">Stall</text>
+<text x="377.0" y="182" font-size="9.6" fill="#076E73" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700">Accept 1</text>
+<text x="459.0" y="182" font-size="9.6" fill="#076E73" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700">Idle</text>
+</svg>
