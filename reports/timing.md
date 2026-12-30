@@ -1,8 +1,8 @@
 # Nexys A7-100T timing
 
-> **Historical build.** This is the original engineering record. See the [FIFO correction and retest](fifo_fix.md) for the current bitstream, measurements and regression results.
+[Overview](../README.md) · [Utilization](utilization.md) · [Board results](validation.md) · [Reproduction](reproduction.md)
 
-**All specified timing constraints passed** for the native validation design routed on 28 December 2026. Vivado 2023.2 build 4029153 targeted `xc7a100tcsg324-1`. The design includes the MAC, LAN8720A manager, board I/O, test responder, VIO and JTAG debug hub. The [image identifiers](reproduction.md#image-identification) link the measurements to the [physical board run](validation.md).
+**All specified timing constraints passed** for the native validation design routed on 29 December 2026 with the corrected receive buffer. Version 1.0.0 leaves every source file of this design unchanged. Vivado 2023.2 build 4029153 targeted `xc7a100tcsg324-1`. The design includes the MAC, LAN8720A manager, board I/O, test responder, VIO and JTAG debug hub. The [image identifiers](reproduction.md#tested-image) link the measurements to the [physical board run](validation.md).
 
 ## Worst post-route slack
 
@@ -10,7 +10,7 @@ Positive values are remaining margins under the specified constraints. All value
 
 | Path | Setup | Hold |
 | --- | ---: | ---: |
-| Whole design including JTAG | +2.338 | +0.015 |
+| Whole design including JTAG | +1.577 | +0.028 |
 | RXD0 | +2.341 | +1.147 |
 | RXD1 | +2.395 | +1.097 |
 | CRS_DV | +2.376 | +1.116 |
@@ -19,7 +19,7 @@ Positive values are remaining margins under the specified constraints. All value
 | TXD1 | +4.771 | +7.536 |
 | TX_EN | +4.795 | +7.513 |
 
-The minimum hold margin is on a TCK path inside the generated JTAG debug hub. The tightest hold path among the seven RMII pins has +1.097 ns of slack. Total negative setup and hold slack were zero. Worst pulse-width slack was +3.000 ns. All four debug bus skew checks passed with at least +19.081 ns slack. All 5,429 routable nets were fully routed with zero routing errors.
+The minimum hold margin is on a register path inside the MDIO controller. The tightest hold path among the seven RMII pins has +1.097 ns of slack. Total negative setup and hold slack were zero. Worst pulse-width slack was +3.000 ns. All four debug bus skew checks passed with at least +19.156 ns slack. All 5,409 routable nets were fully routed with zero routing errors.
 
 ## Clock generation and pin model
 
@@ -52,11 +52,11 @@ The management engine supplies 1 MHz MDC during transfers. Registered outputs an
 
 | Path | Slack, ns |
 | --- | ---: |
-| MDC output | +8.111 |
+| MDC output | +8.105 |
 | MDIO output data | +9.287 |
-| MDIO tri-state control | +6.880 |
-| MDIO input | +11.232 |
-| PHY reset output | +7.653 |
+| MDIO tri-state control | +6.984 |
+| MDIO input | +11.075 |
+| PHY reset output | +7.501 |
 
 These checks bound internal paths. A board integration also needs to account for pull-ups, trace loading, MDIO turnaround and the actual PHY timing.
 
@@ -67,4 +67,4 @@ These checks bound internal paths. A board integration also needs to account for
 - The clock-domain crossing report contained 11 informational CDC-3 entries and two informational CDC-9 entries. Post-route DRC listed three PDCN-1569 and one RTSTAT-10 warnings. Methodology reported four LUTAR-1 warnings. The listed cells and nets were in the generated debug hub.
 - The RX hold adjustment is applied during implementation. Synthesis reports that it ignores this option. The FIFO stores valid byte count minus one in two bits, allowing synthesis to discard the redundant high bit of the one-to-four input count.
 
-These results apply to this device and constraint model. Recalculate I/O delays and capture phase for each board. No maximum frequency sweep, analog clock measurement or post-route AXI4-Lite timing result is claimed.
+These results apply to this device and constraint model. Recalculate I/O delays and capture phase for each board. No maximum frequency sweep or analog clock measurement is claimed. The [IP Catalog results](reproduction.md#ip-catalog-package) give routed internal timing of the AXI4-Lite wrapper on nine device families, without board I/O.

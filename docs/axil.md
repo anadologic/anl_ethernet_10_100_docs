@@ -13,6 +13,17 @@
 - A set `WSTRB` bit selects the corresponding byte. Unselected writable bytes retain their values. Reserved read bits return zero. Writes to reserved bits are ignored.
 - Successful accesses return `OKAY`. An unaligned, unmapped or wrong-direction access returns `SLVERR`. Check both read and write responses. Illegal advertisements and invalid MDIO launches also return `SLVERR`.
 
+## Vivado IP Catalog
+
+The customer package includes this wrapper in its `ip/` folder as `anadologic.com:ip:anl_ethernet_10_100_axil:1.0`. Add that folder as an IP repository in Vivado. It appears in the IP Catalog and in block designs as **AnadoLogic 10/100 Ethernet MAC**.
+
+- The `s_axi`, `s_axis_tx` and `m_axis_rx` interfaces share the clock `s_axi_aclk`. The IP declares this clock as 50 MHz, so a block design reports an error when another frequency is connected. Use an AMD SmartConnect or clock converter to reach a faster processor bus.
+- `irq_o` is an active-high level interrupt.
+- The RMII, PHY reset and split MDIO signals are plain ports. Connect them to pads in the board top as described in the [native guide](native.md#mdio-pad).
+- The dialog limits the buffer depths to 512–16,384 words and the PHY address to 0–31. Both timer values must be positive.
+
+The package lists nine AMD families. All were [placed and routed](../reports/reproduction.md#ip-catalog-package) for one part each. Only Artix-7 has run on a board, with the native interface.
+
 ## Bring-up
 
 | Step | Operation | Expected effect |

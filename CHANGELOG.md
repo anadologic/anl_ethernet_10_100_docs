@@ -1,21 +1,21 @@
 # AnadoLogic 10/100 Ethernet MAC release notes
 
+## 1.0.0 · 30 December 2026
+
+First commercial release. It replaces the engineering previews below.
+
+- **RTL.** The logic is that of the corrected preview, which passed the board tests. Nine ports of the AXI4-Lite wrapper are now declared as `std_logic_vector`. The preview used an equivalent subtype, which the Vivado IP packager rejects. The native MAC, the PHY manager and all other sources of the [tested board image](reports/reproduction.md#tested-image) are unchanged.
+- **Verification.** The regression now passes in Vivado XSim 2023.2 as well as QuestaSim. New checks cover all 48 address bits, filter changes during a frame, resets at 64 points of a frame, overflow with room returning before the end of the frame, a wrong PHY identifier, the PHY settling time, a brief link loss, reserved register bits and an interrupt event that coincides with its clear. The RTL already behaved correctly in each case. See the [verification report](reports/verification.md#injected-rtl-faults).
+- **Vivado IP Catalog.** The AXI4-Lite wrapper is supplied as a packaged IP with a configuration dialog and AXI4-Lite, AXI4-Stream, clock, reset and interrupt interfaces. See the [package checks](reports/reproduction.md#ip-catalog-package).
+- **License.** Individuals and organizations can purchase the IP and use it with no limit on projects, products, units, sites or locations. Redistribution, resale and sharing are prohibited. The [license](LICENSE) is published with the public documentation so it can be read before purchase.
+
 ## Receive FIFO correction · 29 December 2026
 
 Rebuild earlier integrations to correct read accounting when a frame is discarded during an active read. No port or register changes. The corrected MAC passed the new post-synthesis regression and Nexys A7 mixed-traffic tests at 10 and 100 Mb/s. See [results and limits](reports/fifo_fix.md).
 
 ## Engineering preview · 29 December 2026
 
-The first public documentation set describes the full-duplex 10/100 RMII MAC, its optional LAN8720A manager, the AXI4-Lite control wrapper and the Nexys A7-100T example. The [datasheet](docs/anl_ethernet_10_100_datasheet.pdf) summarizes the stream contract, management interface and test evidence.
-
-### Tested configurations
-
-| Evidence | Scope |
-| --- | --- |
-| [QuestaSim](reports/verification.md) | VHDL-93 RTL and VHDL-2008 benches. Both speeds, concurrent TX and RX, packet sizes, errors, PHY control and AXI4-Lite. |
-| [Implementation](reports/timing.md) | Vivado 2023.2, XC7A100T. Native design routed with a 50 MHz MAC clock. [Resource counts](reports/utilization.md) also cover AXI4-Lite synthesis. |
-| [Physical board](reports/validation.md) | Native MAC, LAN8720A, full-duplex link at both speeds, directed Ethernet replies, filtering and physical cable recovery. |
-| [Reproduction](reports/reproduction.md) | Input fingerprints, independent offline checks and the procedure for repeating a cable test. |
+The first public documentation set described the full-duplex 10/100 RMII MAC, its optional LAN8720A manager, the AXI4-Lite control wrapper and the Nexys A7-100T example.
 
 ### Integration notes
 
@@ -25,4 +25,4 @@ The first public documentation set describes the full-duplex 10/100 RMII MAC, it
 - The demo uses a local test MAC and EtherType. Assign a unique address before integrating into a network.
 - Functional cable results do not establish line-rate performance or electrical compliance. The board test did not include the AXI4-Lite wrapper or an external processor.
 
-This preview has no assigned commercial release number. See the [documentation notice](NOTICE.md).
+The previews had no commercial release number.

@@ -6,6 +6,19 @@ Use `anl_ethernet_10_100` for a processor-free datapath. Connect the link and sp
 
 ![Two streaming packet paths and optional MDIO management.](images/architecture.svg)
 
+## Compile order
+
+Use one VHDL-93 library for the synthesizable files.
+
+1. `anl_eth_pkg`
+2. `anl_eth_frame_fifo`
+3. `anl_eth_tx` and `anl_eth_rx`
+4. `anl_ethernet_10_100`
+5. For LAN8720A management, add `anl_eth_mdio` and `anl_eth_phy`.
+6. For AXI4-Lite control, add `anl_ethernet_10_100_axil`.
+
+The register-controlled version is also packaged for the [Vivado IP Catalog](axil.md#vivado-ip-catalog). Use the native MAC as a VHDL entity.
+
 ## Clock and reset
 
 Drive `clk` continuously at 50 MHz. All control inputs, streams, counters and link-management signals use the rising edge. Assert the synchronous active-low `rstn` through at least one rising edge. Synchronize reset release to this clock. Reset clears operations, packet visibility and statistics. The unused contents of RAM are unspecified.
@@ -120,9 +133,21 @@ After PHY reset, allow a further 50,000 clocks for settling. The manager checks 
 
 Hold manual command inputs stable until accepted. A command can wait behind automatic traffic. Sample the result on completion and use a timeout. Writes provide no PHY acknowledgement. Use readback where appropriate. A restart waits for an outstanding transfer before refreshing the advertisement.
 
+### MDIO pad
+
+The controller releases MDIO for reads. Implement the bidirectional pad in the board top and provide the pull-up specified for the PHY.
+
+```text
+eth_mdio <= mdio_o when mdio_oe_o = '1' else 'Z';
+mdio_i   <= eth_mdio;
+```
+
+With an AMD `IOBUF`, drive its `T` input with the inverse of `mdio_oe_o`.
+
 ## Integration checklist
 
 - Select the PHY address and reset duration for the board. Keep the clock continuous, release MDIO on reads and provide the specified pull-up.
 - For the Nexys A7, forward a 50 MHz reference from the FPGA. Check the [board schematic, sheet 5](https://digilent.com/reference/_media/reference/programmable-logic/nexys-a7/nexys-a7-sch.pdf#page=5) and [LAN8720A timing data](https://ww1.microchip.com/downloads/aemDocuments/documents/UNG/ProductDocuments/DataSheets/LAN8720A-LAN8720Ai-Data-Sheet-DS00002165.pdf#page=61).
 - Check link resolution at each speed. Confirm a known unicast frame, an RX stall, a filtered destination and cable recovery before connecting the application.
-- For VHDL compilation order and test configurations, see [reproduction](../reports/reproduction.md).
+- Start from the Nexys A7 example. It generates and forwards the 50 MHz reference and puts the pad primitives in the board top. Its constraints use estimated PCB delays. Recalculate the delays and the capture phase for each board.
+- For test configurations and commands, see [reproduction](../reports/reproduction.md).

@@ -1,6 +1,8 @@
 # Receive FIFO correction and Nexys A7 retest
 
-**29 December 2026 · Engineering preview** · [Measured counters](fifo_nexys_a7.csv) · [Overview](../README.md)
+**29 December 2026** · [Measured counters](fifo_nexys_a7.csv) · [Overview](../README.md)
+
+This record concerns designs built from the engineering preview before the correction. Version 1.0.0 includes the corrected buffer. The simulation figures below describe the regression at the time. The [verification report](verification.md) has the version 1.0.0 results.
 
 **Rebuild designs that use the previous MAC.** A receive FIFO accounting error could corrupt a valid packet when the MAC discarded a different frame at the same instant it read a word of the earlier packet. Normal MAC destination filtering is enabled in both retested designs. The ports, generics, latency and register interface are unchanged.
 
